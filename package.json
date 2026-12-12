@@ -1,0 +1,14 @@
+{
+  "name": "prakruti",
+  "version": "1.0.0",
+  "description": "Prakruti - When Nature Speaks. Rivers get a voice and a lawyer.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

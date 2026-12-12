@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Prakruti security rules.
+// Evidence is append-only: once a report or complaint is written,
+// NOBODY (not even the app makers) can change or delete it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /rooms/{room}/reports/{reportId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['river', 'category', 'index', 'prevHash', 'hash', 'time'])
+                    && request.resource.data.river in ['krishna', 'godavari', 'ganga', 'yamuna']
+                    && request.resource.data.hash is string
+                    && request.resource.data.hash.size() == 64;
+      allow update, delete: if false;
+    }
+
+    match /rooms/{room}/complaints/{riverId} {
+      allow read: if true;
+      allow create: if request.resource.data.river == riverId;
+      allow update, delete: if false;
+    }
+
+    // Head of the hash chain (latest hash + count).
+    match /rooms/{room}/meta/chain {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasAll(['count', 'head'])
+                            && request.resource.data.count is int;
+      allow delete: if false;
+    }
+  }
+}
